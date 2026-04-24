@@ -14,7 +14,7 @@ public class Login extends javax.swing.JFrame {
 
     public Login() {
         initComponents();
-        Password.setText(""); // limpiar campo
+        Password.setText(""); 
     }
 
     @SuppressWarnings("unchecked")
@@ -101,15 +101,18 @@ public class Login extends javax.swing.JFrame {
 
     private void LoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LoginActionPerformed
  String username = User.getText();
-        String password = new String(Password.getPassword());
+    String password = new String(Password.getPassword());
 
-        Usuario user = service.login(username, password);
+    Usuario user = service.login(username, password);
 
-        if (user != null) {
-            JOptionPane.showMessageDialog(this, "Login successful");
-        } else {
-            JOptionPane.showMessageDialog(this, "Invalid credentials or user blocked");
-        }
+    if (user != null) {
+        new MainMenu(service, user).setVisible(true);
+
+        this.dispose();
+
+    } else {
+        JOptionPane.showMessageDialog(this, "Invalid credentials or user blocked");
+    }
     }//GEN-LAST:event_LoginActionPerformed
 
     private void PasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PasswordActionPerformed
@@ -118,9 +121,9 @@ public class Login extends javax.swing.JFrame {
   public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new Login().setVisible(true));
     }
-  class Usuario {
+  public static class Usuario {
         private final String username;
-        private final String password;
+       private String password;
         private boolean activo;
         private int intentos;
 
@@ -138,12 +141,19 @@ public class Login extends javax.swing.JFrame {
 
         public void setActivo(boolean activo) { this.activo = activo; }
         public void setIntentos(int intentos) { this.intentos = intentos; }
+
+        public void setPassword(String password) {
+    this.password = password;
+}
     }
-class UsuarioService {
+public static class UsuarioService {
+    public java.util.List<Usuario> getUsuarios() {
+    return usuarios;
+}
         private final List<Usuario> usuarios = new ArrayList<>();
 
-        public UsuarioService() {
-            usuarios.add(new Usuario("admin", "Admin123!"));
+        private static final UsuarioService service = new UsuarioService();{
+            usuarios.add(new Usuario("Ross_cake23", "RossCake2342#"));
         }
 
         public Usuario login(String user, String pass) {
@@ -161,12 +171,12 @@ class UsuarioService {
                         u.setIntentos(0);
                         return u;
                     } else {
-                        u.setIntentos(u.getIntentos() + 1);
+                       u.setIntentos(u.getIntentos() + 1);
 
-                        if (u.getIntentos() >= 3) {
-                            u.setActivo(false);
-                            JOptionPane.showMessageDialog(null, "User blocked after 3 attempts");
-                        }
+if (u.getIntentos() >= 3) {
+    u.setActivo(false);
+    JOptionPane.showMessageDialog(null, "User blocked after 3 attempts");
+}
 
                         return null;
                     }
